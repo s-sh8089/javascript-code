@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+        />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Vue.js sample 2</title>
+        <link rel="stylesheet" href="main.css" />
+    </head>
+    <body>
+        <div id="app1">
+            <article>
+                <h1>v-if template grouping</h1>
+                <transition>
+                    <section class="template">
+                        <template v-if="displayState">
+                            <p class="is-show" key="content-show">show</p>
+                            <p class="text">hello!</p>
+                        </template>
+                        <template v-else>
+                            <p class="is-hide" key="content-hide">none</p>
+                            <p class="text">bye!</p>
+                        </template>
+                        <div
+                            :class="displayState ? 'toggle-target is-show':'toggle-target is-hide'"
+                        >
+                            <p>toggle status</p>
+                            <p>sample</p>
+                        </div>
+                    </section>
+                </transition>
+                <button v-on:click="toggleClick">toggle</button>
+            </article>
+        </div>
+
+        <div id="app2">
+            <article>
+                <h1>v-for list update</h1>
+                <transition>
+                    <section>
+                        <ul>
+                            <li class="list-row">
+                                <dl class="monster">
+                                    <dt class="list-id">id</dt>
+                                    <dd class="name">name</dd>
+                                    <dd class="life">LP</dd>
+                                    <dd class="removeBtn">remove</dd>
+                                    <dd class="atackBtn">atack</dd>
+                                </dl>
+                            </li>
+                            <li
+                                class="list-row"
+                                v-for="(monster, index) in monsters"
+                                v-bind:key="monster.id"
+                            >
+                                <!-- <dl class="monster" v-bind:class="[
+                                monster.life < 300 ? 'is-easy':'' ,
+                                monster.life >= 500 ? 'is-strong':''
+                            ]"> -->
+                                <dl class="monster" :class="monster.difficulty">
+                                    <dt class="list-id">{{ monster.id }}</dt>
+                                    <dd class="name">{{ monster.name }}</dd>
+                                    <dd class="life">
+                                        {{ monster.life + "P"
+                                        }}<span v-if="monster.life <= 20">
+                                            瀕死</span
+                                        >
+                                    </dd>
+                                    <dd class="removeBtn">
+                                        <button v-on:click="doRemove(index)">
+                                            remove
+                                        </button>
+                                    </dd>
+                                    <dd class="atackBtn">
+                                        <button v-on:click="doAtack(index)">
+                                            Atack
+                                        </button>
+                                    </dd>
+                                </dl>
+                            </li>
+                        </ul>
+                        <div class="btnBox">
+                            <input type="text" v-model="setName" />
+                            <button v-on:click="doAdd">add monster</button>
+                        </div>
+                    </section>
+                </transition>
+            </article>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js"></script>
+        <script src="main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    padding: 5px;
+    border-radius: 3px;
+}
+
+input,textarea {
+    padding: 5px;
+}
+
+@media (max-width: 480px) {
+/* under 480px */
+    .flex-item {
+        flex-basis: calc(100% / 1);
+    }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+/* over 481px and under 768px */
+    .flex-item {
+        flex-basis: calc(100% / 2);
+    }
+}
+@media (min-width: 769px) {
+/* over 769px */
+    .flex-item {
+        flex-basis: calc(100% / 3);
+    }
+}
+[id^=app] {
+    padding: 20px;
+}
+
+[id^=app] article {
+    max-width: 640px;
+    margin: 0 auto 20px;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+article h1 {
+    margin-bottom: 10px;
+}
+
+article .btnBox {
+    border: thin solid #cacaca;
+    background-color: #fafafa;
+    padding: 5px;
+}
+
+article .c-img__wrap  img {
+    display: block;
+    width: 100%;
+}
+
+article .template {
+    padding: 20px;
+}
+
+.is-show {
+    border: thick solid orange;
+    transform: scaleX(1) scaleY(1) rotate(0deg);
+    opacity: 1;
+    width: 100%;
+    height: 100%;;
+    overflow: visible;
+    visibility: visible;
+    margin: 0 auto;
+}
+.is-hide {
+    border: thin solid green;
+    transform: scaleX(0) scaleY(0) rotate(360deg);
+    opacity: 0.2;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    margin: 0 auto;
+}
+.toggle-target {
+    padding: 10px;
+    transform-origin: center center;
+    transition-delay: 0.1s;
+    transition-duration: 2s;
+    transition-property: all;
+    transition-timing-function: ease-in-out;
+}
+
+.list-row:not(:last-of-type) .monster{
+    border-bottom: thin dashed #aaa;
+}
+.list-row:first-of-type {
+    font-weight: bold;
+}
+.monster {
+    list-style: none;
+    font-size: 0;
+    padding: 10px;
+}
+.monster .list-id {
+    display: inline-block;
+    font-size: 16px;
+    vertical-align: middle;
+    width: calc(100% / 12 * 2);
+    padding: 0 10px;
+}
+.monster .name{
+    display: inline-block;
+    font-size: 16px;
+    vertical-align: middle;
+    margin: 0;
+    width: calc(100% / 12 * 3);
+    padding: 0 10px;
+}
+.monster .life {
+    display: inline-block;
+    font-size: 16px;
+    vertical-align: middle;
+    margin: 0;
+    width: calc(100% / 12 * 3);
+    padding: 0 10px;
+}
+.monster .removeBtn {
+    display: inline-block;
+    font-size: 16px;
+    vertical-align: middle;
+    margin: 0;
+    width: calc(100% / 12 * 2);
+    padding: 0 10px;
+}
+.monster .atackBtn {
+    display: inline-block;
+    font-size: 16px;
+    vertical-align: middle;
+    margin: 0;
+    width: calc(100% / 12 * 2);
+    padding: 0 10px;
+}
+.monster.is-easy {
+    color: blue;
+}
+.monster.is-strong {
+    color: red;
+}
+
+.search input[type=text]{
+    width: 4rem;
+}
+.search input + span {
+    font-size: 5px;
+}
+.search input[readonly]{
+    background-color: #ddd;
+}

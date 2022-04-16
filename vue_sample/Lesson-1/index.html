@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vue.js sample</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- <section>
+            <pre>{{ $data }}</pre>
+        </section> -->
+        <section>
+            <p v-bind:scroll-top.pop="scroll">{{ msg }}</p>
+            <input type="text" v-model="msg">
+        </section>
+
+        <section>
+            <p>{{ int + "count"}}</p>
+            <input type="number" v-model.number="int">
+        </section>
+
+        <section>
+            <ol>
+                <li v-for="item in items">{{ item }}</li>
+            </ol>
+        </section>
+
+        <section>
+            <button v-on:click="handleClick" value="Are you all right?">click</button>
+        </section>
+
+        <section>
+            <transition>
+                <p v-if="show"> bye! </p>
+            </transition>
+            <button v-on:click="toggleClick">toggle</button>
+        </section>
+
+        <!-- インスタンスのthisの扱いについて、基本的にはオブジェクト自体を指す -->
+        <section>
+            <ul class="flex-container">
+                <li v-for="img_src in img_src_list" class="flex-item">
+                    <!-- <img v-bind:src="img_src.src" v-bind:alt="img_src.alt" v-bind:class="img_src.class"> -->
+                    <img v-bind="img_src" v-bind:key="img_src.id">
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <transition>
+                <p>{{ count }}</p>
+            </transition>
+            <button v-on:click="increment">count!</button>
+        </section>
+
+        <section>
+            <transition>
+                <p v-bind:class="{ 'is-active': isActive }">class is-active?</p>
+            </transition>
+        </section>
+
+        <section>
+            <transition>
+                <p v-if="flag" class="is-active">v-if true</p>
+                <p v-else class="is-deactive">v-if false</p>
+            </transition>
+            <transition>
+                <p v-show="flag">v-show</p>
+            </transition>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

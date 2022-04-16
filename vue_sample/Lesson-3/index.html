@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vue.js sample 3</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div id="app1">
+        <article>
+            <h1 ref="headTitle">$el,$refs</h1>
+            <transition>
+                <section>
+                </section>
+            </transition>
+         </article>
+    </div>
+    <div id="app2">
+        <article>
+            <h1>event handler</h1>
+            <section>
+                <a class="c-img__wrap" v-on:click.stop="popAlert">
+                    <img src="img/cat_img_1.jpg" alt="sample">
+                </a>
+                <a class="c-img__wrap" v-on:load="loaded = true">
+                    <img src="img/cat_img_2.jpg" alt="sample">
+                </a>
+                <a class="c-img__wrap" v-on:mousewheel="wheelHandler">
+                    <img src="img/cat_img_3.jpg" alt="sample">
+                </a>
+            </section>
+        </article>
+    </div>
+    <div id="app3">
+        <article>
+            <h1>input html UI parts</h1>
+            <section>
+                <p>{{ inputData.text }}</p>
+                <input v-model="inputData.text">
+                <p>{{ inputData.select }}</p>
+                <select name="" id="" v-model="inputData.select">
+                    <option value="" disabled selected>disable</option>
+                    <option value="foo">foo</option>
+                    <option value="bar">bar</option>
+                </select>
+                <br>
+                <p>{{ inputData.radio }}</p>
+                <label for="v1">radio1</label>
+                <input id="v1" type="radio" value="radio1" v-model="inputData.radio" name="test">
+                <label for="v2">radio2</label>
+                <input id="v2" type="radio" value="radio2" v-model="inputData.radio" name="test">
+                <br>
+                <p v-for="val in inputData.check">{{ val }}</p>
+                <label for="c1">check1</label>
+                <input id="c1" type="checkbox" value="check1" v-model="inputData.check" name="checktest">
+                <label for="c2">check2</label>
+                <input id="c2" type="checkbox" value="check2" v-model="inputData.check" name="checktest">
+                <br>
+                <p>{{ inputData.date }}</p>
+                <input type="date" v-model="inputData.date">
+                <br>
+                <div v-if="inputData.file">
+                    <img :src="inputData.file" alt="test">
+                </div>
+                <input type="file" v-on:change="selectFile">
+                <br>
+                <p>{{ inputData.range }}</p>
+                <input type="range" v-model.number="inputData.range" min="-50" max="50">
+            </section>
+        </article>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
